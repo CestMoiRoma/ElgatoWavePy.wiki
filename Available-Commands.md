@@ -110,5 +110,38 @@ ElgatoWavePy.SetMuteinput(True, "Music", "local") # This will mute the Music inp
 ```
 If you have a different input to control, like a supplementary mic, instead of input_id you can use the identifier, such as "PCM_OUT_01_V_02_SD3" for the Music input.
 
+## DumpOutputs
+
+How to use:
+```python
+ElgatoWavePy.DumpOutputs(websocket, port) # This will dump you the available outputs usable by wavelink
+```
+Exemple:
+```python
+ElgatoWavePy.DumpOutputs() # This will return a Json with all the outputs
+```
+
+
+## DumpConfigs
+
+How to use:
+```python
+ElgatoWavePy.DumpConfigs(websocket, port) # This will dump the config of your local and stream mixer.
+```
+Exemple:
+```python
+ElgatoWavePy.DumpOutputs() # This will return a JSON with all the outputs.
+``
+
+results:
+```json
+{'id': 1, 'result': {'localMixer': [False, 100], 'streamMixer': [False, 100]}}
+```
+* 'localMixer' -> Monitoring Mix
+* '[False, 100]' :
+  * 'False' -> if it's on true then it mean that the mixer is muted
+  * '100' -> the current level of the mixer
+
+
 ### And, That's it for now :) 
 
