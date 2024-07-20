@@ -131,7 +131,7 @@ ElgatoWavePy.DumpConfigs(websocket, port) # This will dump the config of your lo
 Exemple:
 ```python
 ElgatoWavePy.DumpOutputs() # This will return a JSON with all the outputs.
-``
+```
 
 results:
 ```json
