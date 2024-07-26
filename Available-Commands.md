@@ -114,23 +114,33 @@ If you have a different input to control, like a supplementary mic, instead of i
 
 How to use:
 ```python
-ElgatoWavePy.DumpOutputs(websocket, port) # This will dump you the available outputs usable by wavelink
+ElgatoWavePy.dumpOutputs(websocket, port) # This will dump you the available outputs usable by wavelink
 ```
 Exemple:
 ```python
-ElgatoWavePy.DumpOutputs() # This will return a Json with all the outputs
+ElgatoWavePy.dumpOutputs() # This will return a Json with all the outputs
 ```
 
+## DumpInputs
+
+How to use:
+```python
+ElgatoWavePy.dumpInputs(websocket, port) # This will dump you a Json with all the Inputs you have currently active in WaveLink
+```
+Exemple:
+```python
+ElgatoWavePy.dumpInputs() # This will return a Json with all the Inputs you have currently active in WaveLink
+```
 
 ## DumpConfigs
 
 How to use:
 ```python
-ElgatoWavePy.DumpConfigs(websocket, port) # This will dump the config of your local and stream mixer.
+ElgatoWavePy.dumpConfigs(websocket, port) # This will dump the config of your local and stream mixer.
 ```
 Exemple:
 ```python
-ElgatoWavePy.DumpOutputs() # This will return a JSON with all the outputs.
+ElgatoWavePy.dumpConfigs() # This will return a JSON with all the outputs.
 ```
 
 results:
