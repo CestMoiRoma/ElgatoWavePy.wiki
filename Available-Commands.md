@@ -64,9 +64,9 @@ ElgatoWavePy.SetOutput(identifier, name, websocket, port) # This command sets yo
 Exemple:
 ```python
 identifier = "HDAUDIO#FUNC_01&VEN_10DE&DEV_00A3&SUBSYS_14625104&REV_1001#5&12AEC60F&0&0001#{6994AD04-93EF-11D0-A3CC-00A0C9223196}\\WAVE0B"
-name = "Philips FTV (NVIDIA High Definition Audio)"
+place = "local"
 
-ElgatoWavePy.SetOutput(identifier, name) # In this case, it will set the monitoring mix output to my TV
+ElgatoWavePy.SetOutput(identifier, place) # In this case, it will set the monitoring mix output to my TV
 ```
 
 ## SetVolumeInput
@@ -76,16 +76,14 @@ How to use:
 ElgatoWavePy.SetVolumeInput(volume, input_id, mixer_id, websocket, port) # This command sets the "input" of the "mixer" to a certain "volume"
 ```
 There is multiple class available:
+volume : int 0 - 100
 input id : System, Music, Browser, VoiceChat, SFX, Game, Aux1, Aux2
-mixer_id: local, stream 
+mixer_id : local, stream 
 
 Exemple:
 ```python
 ElgatoWavePy.SetVolumeInput(25, "Music", "local") # This will set the Music input for the Monitoring mix to 25%
 ```
-
-If you have a different input to control, like a supplementary mic, instead of input_id you can use the identifier, such as "PCM_OUT_01_V_02_SD3" for the Music input.
-
 
 ## SetMuteOutput
 
@@ -108,7 +106,6 @@ Exemple:
 ```python
 ElgatoWavePy.SetMuteinput(True, "Music", "local") # This will mute the Music input on the monitoring mix
 ```
-If you have a different input to control, like a supplementary mic, instead of input_id you can use the identifier, such as "PCM_OUT_01_V_02_SD3" for the Music input.
 
 ## DumpOutputs
 
@@ -121,37 +118,19 @@ Exemple:
 ElgatoWavePy.dumpOutputs() # This will return a Json with all the outputs
 ```
 
-## DumpInputs
+## dumpOutputStatus
 
 How to use:
 ```python
-ElgatoWavePy.dumpInputs(websocket, port) # This will dump you a Json with all the Inputs you have currently active in WaveLink
+ElgatoWavePy.dumpOutputStatus(websocket, port) # This will dump the Status (Mute: True/False + Volume) of your local and stream mixer.
 ```
 Exemple:
 ```python
-ElgatoWavePy.dumpInputs() # This will return a Json with all the Inputs you have currently active in WaveLink
-```
+ElgatoWavePy.dumpOutputStatus() # This will return a JSON with all the outputs.
 
-## DumpConfigs
+return : {'id': 1, 'result': {'localMixer': [False, 100], 'streamMixer': [True, 100]}} #Monitoring mix is NOT muted and is at 100% volume
 
-How to use:
-```python
-ElgatoWavePy.dumpConfigs(websocket, port) # This will dump the config of your local and stream mixer.
 ```
-Exemple:
-```python
-ElgatoWavePy.dumpConfigs() # This will return a JSON with all the outputs.
-```
-
-results:
-```json
-{'id': 1, 'result': {'localMixer': [False, 100], 'streamMixer': [False, 100]}}
-```
-* 'localMixer' -> Monitoring Mix
-* '[False, 100]' :
-  * 'False' -> if it's on true then it mean that the mixer is muted
-  * '100' -> the current level of the mixer
-
 
 ### And, That's it for now :) 
 
